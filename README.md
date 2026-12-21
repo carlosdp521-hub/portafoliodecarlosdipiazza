@@ -1,37 +1,34 @@
 # Portafolio de Carlos Di Piazza
 
-Sitio web estático que presenta el perfil profesional, experiencia, formación, proyectos, habilidades y currículum de Carlos Di Piazza.
+Sitio web estático personal para presentar el perfil profesional, experiencia, formación, proyectos, habilidades y currículum.
 
 ## Tecnologías
-
-- HTML5
-- CSS3
-- JavaScript
-- Bootstrap 5 (cargado desde CDN)
-
-## Características
-
-- Diseño adaptable a dispositivos móviles.
-- Navegación por secciones con enlace activo.
-- Modo claro y oscuro, con la preferencia guardada en el navegador.
-- Formulario de contacto mediante FormSubmit.
-- Asistente virtual informativo, sin backend.
-- CV visible y descargable en PDF.
+- HTML5 semántico
+- CSS3 adaptable
+- JavaScript sin framework
+- Bootstrap 5.3.3 mediante CDN
 
 ## Estructura
-
 - `index.html`: página principal.
-- `css/style.css`: estilos y diseño adaptable.
-- `js/script.js`: tema, navegación, formulario y asistente virtual.
-- `data/`: documentos PDF del portafolio, incluidos el currículum, diploma y certificados.
-- `proyectos-webs/Lex_Asociados/`: sitio web responsivo de muestra para un estudio jurídico, independiente del portafolio principal.
-- `proyectos-webs/GourmetShop/`: tienda gourmet demostrativa con catálogo filtrable y carrito de compras simulado.
+- `css/style.css`: estilos.
+- `js/script.js`: navegación, tema, formulario y asistente informativo.
+- `data/`: CV, diplomas y certificados enlazados desde el sitio.
+- `proyectos-webs/`: demostraciones independientes de proyectos web.
 
-## Publicación en GitHub Pages
+## Ejecución local
+Abre `index.html` en un navegador o utiliza una extensión de servidor estático. No requiere compilación ni instalación de dependencias.
 
-1. Sube estos archivos a la rama que publicarás.
-2. En el repositorio, abre **Settings > Pages**.
-3. Selecciona **Deploy from a branch**, la rama y la carpeta raíz (`/`).
-4. Guarda los cambios y espera la publicación.
+## Publicación
+Configura GitHub Pages desde **Settings → Pages → Deploy from a branch**, seleccionando la rama de publicación y la carpeta raíz.
 
-El sitio no necesita compilación ni dependencias locales.
+## Formulario de contacto
+El formulario utiliza FormSubmit mediante un endpoint externo. El envío depende de la disponibilidad y configuración de ese servicio; el sitio ofrece correo directo como alternativa. No se almacenan mensajes en este repositorio.
+
+## Privacidad y seguridad
+- No guardar contraseñas, tokens, claves privadas ni archivos de configuración con secretos.
+- Los documentos de `data/` son públicos mientras el repositorio y GitHub Pages sean públicos. Publica únicamente certificados y datos que quieras compartir.
+- Los proyectos de demostración dentro de `proyectos-webs/` deben revisarse por separado antes de utilizarlos en producción.
+- No incluir datos reales de clientes, usuarios o comercios en ejemplos, capturas o bases de datos.
+
+## Mantenimiento
+Antes de publicar cambios, revisar los enlaces locales, comprobar la consola del navegador y validar la visualización en móvil y escritorio.
