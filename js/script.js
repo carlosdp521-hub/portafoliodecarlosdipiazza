@@ -81,10 +81,13 @@ if (contactForm) {
     event.preventDefault();
 
     const submitButton = $('button[type="submit"]', contactForm);
-    const buttonLabel = $('.button-label', submitButton);
+    const buttonLabel = submitButton ? $('.button-label', submitButton) : null;
     const formData = Object.fromEntries(new FormData(contactForm).entries());
 
-    if (formData._honey) return;
+    if (formData._honey) {
+      setFormStatus('No fue posible validar el envío. Intenta nuevamente.', 'danger');
+      return;
+    }
 
     setFormStatus('Enviando mensaje...', 'muted');
 
@@ -115,6 +118,11 @@ if (contactForm) {
         throw new Error('No se pudo enviar el formulario.');
       }
 
+      const result = await response.json().catch(() => null);
+      if (result && result.success === 'false') {
+        throw new Error('El servicio rechazó el mensaje.');
+      }
+
       setFormStatus('¡Gracias! Tu mensaje fue enviado correctamente.', 'success');
       contactForm.reset();
     } catch (error) {
@@ -137,7 +145,7 @@ if (contactForm) {
 const closeMobileMenu = () => {
   if (!mainNav || !window.bootstrap) return;
 
-  const instance = bootstrap.Collapse.getInstance(mainNav);
+  const instance = window.bootstrap.Collapse.getInstance(mainNav);
   if (instance && window.innerWidth < 992) {
     instance.hide();
   }
