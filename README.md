@@ -24,7 +24,6 @@ Las tecnologías se muestran como áreas aplicadas en proyectos y formación; el
 |---|---|---|
 | Control de Asistencia | Kotlin, Android | [Repositorio](https://github.com/carlosdp521-hub/ControlAsistencia) |
 | Registro de Infracciones Comerciales | Kotlin, Android, SQL | [Repositorio](https://github.com/carlosdp521-hub/Registro-de-Infracciones) |
-| Test-NetCatnection | Python, testing, GitHub Actions | [Repositorio](https://github.com/carlosdp521-hub/Test-NetCatnection) |
 | LectMoCity | Java | [Repositorio](https://github.com/carlosdp521-hub/LectMoCity---Sistema-Integral-de-Gesti-n-Bibliotecaria-en-Java) |
 | Sistema de Gestión de Vehículos | Python, SQL | [Repositorio](https://github.com/carlosdp521-hub/Evaluacion_Final_Programacion_Avanzada) |
 | GourmetShop | PHP, JavaScript, MySQL | [Repositorio](https://github.com/carlosdp521-hub/GourmetShop_ProgramacionWebII_Final) |
