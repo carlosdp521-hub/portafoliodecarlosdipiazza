@@ -1,0 +1,49 @@
+name: Publicar proyecto-restaurante dentro del portafolio
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/sync-restaurante.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout portafolio
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: portfolio
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Checkout proyecto restaurante
+        uses: actions/checkout@v4
+        with:
+          repository: carlosdp521-hub/proyecto-restaurante
+          ref: main
+          path: source
+
+      - name: Copiar sitio y entregas
+        run: |
+          mkdir -p portfolio/proyecto-restaurante
+          cp source/index.html source/README.md portfolio/proyecto-restaurante/
+          rm -rf portfolio/proyecto-restaurante/semanas
+          cp -R source/semanas portfolio/proyecto-restaurante/semanas
+
+      - name: Guardar cambios
+        working-directory: portfolio
+        run: |
+          if git diff --quiet -- proyecto-restaurante; then
+            echo "El sitio ya está sincronizado."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add proyecto-restaurante
+          git commit -m "Publicar proyecto restaurante dentro del portafolio"
+          git push origin main
