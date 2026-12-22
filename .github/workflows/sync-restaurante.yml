@@ -1,4 +1,4 @@
-name: Publicar proyecto-restaurante dentro del portafolio
+name: Publicar proyectos web dentro del portafolio
 
 on:
   push:
@@ -28,22 +28,59 @@ jobs:
           ref: main
           path: source
 
-      - name: Copiar sitio y entregas
+      - name: Copiar proyecto completo
         run: |
-          mkdir -p portfolio/proyecto-restaurante
-          cp source/index.html source/README.md portfolio/proyecto-restaurante/
-          rm -rf portfolio/proyecto-restaurante/semanas
-          cp -R source/semanas portfolio/proyecto-restaurante/semanas
+          mkdir -p portfolio/proyectos-webs/Restaurante
+          cp source/index.html source/README.md portfolio/proyectos-webs/Restaurante/
+          rm -rf portfolio/proyectos-webs/Restaurante/semanas
+          cp -R source/semanas portfolio/proyectos-webs/Restaurante/semanas
+          cat > portfolio/proyectos-webs/index.html <<'HTML'
+          <!doctype html>
+          <html lang="es">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <meta name="description" content="Proyectos web del portafolio de Carlos Di Piazza.">
+            <title>Proyectos Web | Carlos Di Piazza</title>
+            <style>
+              *{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#f5f7fb;color:#172033}
+              header{padding:3.5rem 1.25rem;background:#14213d;color:#fff}main{width:min(1050px,calc(100% - 2rem));margin:2.5rem auto}
+              .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+              article{background:#fff;border:1px solid #dce2ec;border-radius:14px;padding:1.4rem}
+              a{display:inline-block;margin-top:.5rem;color:#0759b5;font-weight:700}
+              p{line-height:1.6;color:#4b5563}header p{color:#e5e7eb;max-width:700px}
+            </style>
+          </head>
+          <body>
+            <header><h1>Proyectos Web</h1><p>Selección de proyectos de desarrollo web. Abre cada proyecto para acceder a su página principal.</p></header>
+            <main><section class="grid" aria-label="Listado de proyectos">
+              <article><h2>GourmetShop</h2><p>Aplicación web de tienda con catálogo, usuarios y gestión de productos.</p><a href="GourmetShop/index.html">Abrir proyecto</a></article>
+              <article><h2>Lex Asociados</h2><p>Sitio web institucional y presentación de servicios.</p><a href="Lex_Asociados/index.html">Abrir proyecto</a></article>
+              <article><h2>Restaurante Sabores de Chile</h2><p>Proyecto académico consolidado con ocho semanas de desarrollo, recursos multimedia y páginas independientes.</p><a href="Restaurante/index.html">Abrir proyecto</a></article>
+            </section></main>
+          </body>
+          </html>
+          HTML
 
-      - name: Guardar cambios
+      - name: Verificar archivos antes de publicar
         working-directory: portfolio
         run: |
-          if git diff --quiet -- proyecto-restaurante; then
-            echo "El sitio ya está sincronizado."
-            exit 0
-          fi
+          test -s proyectos-webs/index.html
+          test -s proyectos-webs/Restaurante/index.html
+          test -s proyectos-webs/Restaurante/semanas/semana-8/index.html
+          find proyectos-webs/Restaurante -type f | sort
+          git status --short
+
+      - name: Guardar cambios en main
+        working-directory: portfolio
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add proyecto-restaurante
-          git commit -m "Publicar proyecto restaurante dentro del portafolio"
-          git push origin main
+          git add -A proyectos-webs/index.html proyectos-webs/Restaurante
+          git diff --cached --stat
+          if git diff --cached --quiet; then
+            echo "No se detectaron cambios; se cancela para evitar un falso éxito."
+            exit 1
+          fi
+          git commit -m "Publicar Restaurante dentro de proyectos web"
+          git push origin HEAD:main
